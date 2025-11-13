@@ -1,0 +1,15 @@
+version: '3.8'
+services:
+  web:
+    image: flask-form-demo:prod
+    build: .
+    ports:
+      - '5000:5000'
+    volumes:
+      - data:/data
+    environment:
+      - FLASK_ENV=production
+
+volumes:
+  data:
+    driver: local
